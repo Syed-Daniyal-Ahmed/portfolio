@@ -21,6 +21,14 @@ export default function Navbar() {
           <Link href="/contact" className="transition hover:text-[#20221e]">
             Contact
           </Link>
+          <a
+            href="https://drive.google.com/file/d/1YrkANKl0dBps0FPKt8aaRkqxnbrGNOwW/view?usp=drive_link"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="transition hover:text-[#20221e]"
+          >
+            Resume
+          </a>
         </div>
       </nav>
     </header>
