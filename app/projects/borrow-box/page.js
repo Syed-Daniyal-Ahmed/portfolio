@@ -2,13 +2,52 @@ import Link from "next/link";
 import Navbar from "@/components/navbar";
 import Gallery from "@/components/Gallery";
 
-const borrowbox_images = [
-  { src: "/projects/borrow-box/Home.png", alt: "Home" },
-  { src: "/projects/borrow-box/LendItem.png", alt: "LendItem" },
-  { src: "/projects/borrow-box/Marketplace.png", alt: "Marketplace" },
-  { src: "/projects/borrow-box/Dashboard.png", alt: "Dashboard" },
-  { src: "/projects/borrow-box/Confirmation.png", alt: "Confirmation page" },
-  { src: "/projects/borrow-box/Delivery.png", alt: "Delivery page" },
+const sections = [
+  {
+    title: "Explore & Borrow",
+    description:
+      "Browse a peer-to-peer marketplace where users can discover and rent items listed by others.",
+    images: [
+      {
+        src: "/projects/borrow-box/Home.png",
+        alt: "BorrowBox Home Page",
+      },
+      {
+        src: "/projects/borrow-box/Marketplace.png",
+        alt: "Browse Marketplace",
+      },
+    ],
+  },
+  {
+    title: "Lend & Manage",
+    description:
+      "Users can list their own items for rent and manage their existing listings through a dedicated dashboard.",
+    images: [
+      {
+        src: "/projects/borrow-box/LendItem.png",
+        alt: "List an Item",
+      },
+      {
+        src: "/projects/borrow-box/Dashboard.png",
+        alt: "User Dashboard",
+      },
+    ],
+  },
+  {
+    title: "Rental Workflow",
+    description:
+      "A structured rental process with delivery tracking and receiver confirmation before payment completion.",
+    images: [
+      {
+        src: "/projects/borrow-box/Confirmation.png",
+        alt: "Delivery Confirmation",
+      },
+      {
+        src: "/projects/borrow-box/Delivery.png",
+        alt: "Delivery Status",
+      },
+    ],
+  },
 ];
 
 const features = [
@@ -231,13 +270,29 @@ export default function BorrowBoxPage() {
           </div>
         </section>
 
-        <section className="mt-20">
-                <h2 className="text-3xl font-bold mb-8">
-                  Project Gallery<span className="text-lime-500">.</span>
-                </h2>
-        
-                <Gallery images={borrowbox_images} />
-        </section>
+        <div className="space-y-24">
+        {sections.map((section, index) => (
+          <section key={section.title}>
+
+            <div className="mb-8">
+              <p className="text-sm font-medium text-lime-600 mb-2">
+                0{index + 1} / 03
+              </p>
+
+              <h2 className="text-3xl md:text-4xl font-bold tracking-tight">
+                {section.title}
+              </h2>
+
+              <p className="mt-3 max-w-2xl text-gray-500 leading-relaxed">
+                {section.description}
+              </p>
+            </div>
+
+            <Gallery images={section.images} />
+
+          </section>
+        ))}
+      </div>
 
         {/* Footer */}
         <section className="flex flex-col justify-between gap-8 pt-16 md:flex-row md:items-center">

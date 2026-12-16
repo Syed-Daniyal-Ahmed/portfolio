@@ -1,12 +1,70 @@
 import Navbar from "@/components/navbar";
 import Gallery from "@/components/Gallery";
 
-const resqgridImages = [
-  { src: "/projects/resqgrid/home.png", alt: "Home" },
-  { src: "/projects/resqgrid/SOS_Page.png", alt: "SOS" },
-  { src: "/projects/resqgrid/map.png", alt: "Incident map" },
-  { src: "/projects/resqgrid/responders.png", alt: "Responders" },
+const sections = [
+  {
+    title: "Submit SOS",
+    description:
+      "A straightforward interface for people to report emergencies and request assistance.",
+    images: [
+      {
+        src: "/projects/resqgrid/Home.png",
+        alt: "ResQGrid Home Page",
+      },
+      {
+        src: "/projects/resqgrid/SOS_Page.png",
+        alt: "Submit SOS",
+      },
+    ],
+  },
+  {
+    title: "Responder",
+    description:
+      "Responders can view incoming emergencies, explore incidents on the map, accept assignments and update task status.",
+    images: [
+      {
+        src: "/projects/resqgrid/Login.png",
+        alt: "Responder Login",
+      },
+      {
+        src: "/projects/resqgrid/ResponderDashboard.png",
+        alt: "Responder Dashboard",
+      },
+      {
+        src: "/projects/resqgrid/mapview.png",
+        alt: "Incident Map View",
+      },
+      {
+        src: "/projects/resqgrid/TaskAccept.png",
+        alt: "Accept Emergency Task",
+      },
+      {
+        src: "/projects/resqgrid/TaskComplete.png",
+        alt: "Complete Emergency Task",
+      },
+    ],
+  },
+  {
+    title: "Admin",
+    description:
+      "Administrative functionality for managing responders and maintaining control over the platform.",
+    images: [
+      {
+        src: "/projects/resqgrid/AdminConsole.png",
+        alt: "Admin Console",
+      },
+      {
+        src: "/projects/resqgrid/CreateResponder.png",
+        alt: "Create Responder",
+      },
+      {
+        src: "/projects/resqgrid/ChangePass.png",
+        alt: "Change Password",
+      },
+    ],
+  },
 ];
+
 
 const features = [
   {
@@ -180,13 +238,50 @@ export default function ResQGridPage() {
           </div>
         </section>
 
-        <section className="mt-20">
-        <h2 className="text-3xl font-bold mb-8">
-          Project Gallery<span className="text-lime-500">.</span>
-        </h2>
+            <main className="mx-auto max-w-6xl px-6 py-16">
 
-        <Gallery images={resqgridImages} />
-      </section>
+      {/* Header */}
+      <div className="mb-20">
+        <p className="text-sm font-medium uppercase tracking-widest text-lime-600 mb-3">
+          Project Showcase
+        </p>
+
+        <h1 className="text-4xl md:text-6xl font-bold tracking-tight">
+          ResQGrid
+        </h1>
+
+        <p className="mt-5 max-w-2xl text-gray-500 leading-relaxed">
+          An emergency response and resource coordination platform
+          connecting people in need with available responders.
+        </p>
+      </div>
+
+      {/* Gallery Sections */}
+      <div className="space-y-24">
+        {sections.map((section, index) => (
+          <section key={section.title}>
+
+            <div className="mb-8">
+              <p className="text-sm font-medium text-lime-600 mb-2">
+                0{index + 1} / 03
+              </p>
+
+              <h2 className="text-3xl md:text-4xl font-bold tracking-tight">
+                {section.title}
+              </h2>
+
+              <p className="mt-3 max-w-2xl text-gray-500 leading-relaxed">
+                {section.description}
+              </p>
+            </div>
+
+            <Gallery images={section.images} />
+
+          </section>
+        ))}
+      </div>
+
+    </main>
 
         {/* Project links */}
         <section className="flex flex-col justify-between gap-8 pt-16 md:flex-row md:items-center">
